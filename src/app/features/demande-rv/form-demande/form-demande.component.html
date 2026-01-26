@@ -1,0 +1,60 @@
+
+<h2 class="mb-4">Nouvelle Demande de Rendez-vous</h2>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <form>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Spécialité</label>
+          <select class="form-select">
+            <option selected disabled>Choisir une spécialité</option>
+            <option>Cardiologie</option>
+            <option>Dermatologie</option>
+            <option>Ophtalmologie</option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Médecin</label>
+          <select class="form-select">
+            <option selected disabled>Choisir un médecin</option>
+            <option>Dr. Jean Dupont</option>
+            <option>Dr. Marie Fall</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Date souhaitée</label>
+          <input type="date" class="form-control">
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label">Heure souhaitée</label>
+          <input type="time" class="form-control">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Motif</label>
+        <textarea class="form-control" rows="3"
+                  placeholder="Décrivez brièvement le motif"></textarea>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-send"></i> Envoyer
+        </button>
+
+        <a routerLink="/list-demande" class="btn btn-outline-secondary">
+          <i class="bi bi-list"></i> Voir mes demandes
+        </a>
+      </div>
+    </form>
+
+  </div>
+</div>
+

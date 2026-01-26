@@ -1,0 +1,56 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Mes Demandes de Rendez-vous</h2>
+
+  <a routerLink="/form-demande" class="btn btn-primary">
+    <i class="bi bi-plus-circle"></i> Nouvelle demande
+  </a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+
+    <table class="table table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>Date</th>
+          <th>Spécialité</th>
+          <th>Médecin</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>28 Jan 2026</td>
+          <td>Cardiologie</td>
+          <td>Dr. Jean Dupont</td>
+          <td>
+            <span class="badge bg-warning text-dark">En attente</span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-danger">
+              <i class="bi bi-x-circle"></i>
+            </button>
+          </td>
+        </tr>
+
+        <tr>
+          <td>15 Jan 2026</td>
+          <td>Dermatologie</td>
+          <td>Dr. Marie Fall</td>
+          <td>
+            <span class="badge bg-success">Confirmée</span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-secondary" disabled>
+              <i class="bi bi-lock"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+</div>
