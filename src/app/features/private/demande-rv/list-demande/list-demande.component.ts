@@ -20,7 +20,6 @@ export class ListDemandeComponent implements OnInit {
   filter:DemandeRVFilterModel = {
     specialite: '',
     statut: 'En attente',
-
   }
 
   constructor(private demandeService: DemandeService) { 
