@@ -1,68 +1,185 @@
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
+<div class="container-fluid py-4">
 
-      <div class="card shadow-sm">
-        <div class="card-header bg-primary text-white text-center">
-          <h4>Créer un compte patient</h4>
-        </div>
+  <!-- Titre -->
+  <div class="mb-4 d-flex align-items-center">
+    <i class="bi bi-person-plus fs-3 me-2"></i>
+    <h3 class="mb-0 fw-bold">Créer un Nouveau Patient</h3>
+  </div>
 
-        <div class="card-body">
+  <div class="row">
+    <!-- FORMULAIRE -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
 
-          <form>
+          <form id="patientForm" [formGroup]="patientForm" (ngSubmit)="onSubmit()">
 
-            <!-- Nom -->
-            <div class="mb-3">
-              <label class="form-label">Nom complet</label>
-              <input type="text" class="form-control" placeholder="Ex: Alamine Thiombane">
+            <!-- Ligne 1 -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="numero" class="form-label"><i class="bi bi-asterisk text-danger me-1"></i>Numéro Patient
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="numero"
+                  placeholder="PAT-001"
+                  formControlName="numero"
+                  [ngClass]="{
+                  'is-invalid'
+                  }"
+                  />
+                  @if(f['numero'].errors) {
+                    @if(f['numero']?.errors?.['required']) {
+                      <div class="text-danger small mt-1">
+                        Le numéro patient est requis.
+                    }
+                    @if(f['numero']?.errors?.['minlength']) {
+                      <div class="text-danger small mt-1">
+                        Le numéro patient doit comporter au moins 5 caractères.
+                    }
+                  }
+              </div>
+
+              <div class="col-md-6">
+                <label for="nom" class="form-label"><i class="bi bi-asterisk text-danger me-1"></i>Nom</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="nom"
+                  placeholder="Dupont"
+                  required
+                  formControlName="nom"/>
+                  @if(f['nom'].errors) {
+                    @if(f['nom']?.errors?.['required']) {
+                      <div class="text-danger small mt-1">
+                        Le nom est requis.
+                    }
+                  }
+              </div>
             </div>
 
-            <!-- Email -->
-            <div class="mb-3">
-              <label class="form-label">Email</label>
-              <input type="email" class="form-control" placeholder="exemple@email.com">
+            <!-- Ligne 2 -->
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="prenom" class="form-label"><i class="bi bi-asterisk text-danger me-1"></i>Prénom</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="prenom"
+                  placeholder="Jean"
+                  required
+                  formControlName="prenom"/>
+                  @if(f['prenom'].errors) {
+                    @if(f['prenom']?.errors?.['required']) {
+                      <div class="text-danger small mt-1">
+                        Le prénom est requis.
+                    }
+                  }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Téléphone</label>
+                <input
+                  type="tel"
+                  class="form-control"
+                  id="telephone"
+                  placeholder="+221 77 123 45 67"
+                  required
+                  formControlName="telephone"/>
+                  @if(f['telephone'].errors) {
+                    @if(f['telephone']?.errors?.['required']) {
+                      <div class="text-danger small mt-1">
+                        Le numéro de téléphone est requis.
+                    }
+                  }
+              </div>
             </div>
 
-            <!-- Téléphone -->
+            <!-- Adresse -->
             <div class="mb-3">
-              <label class="form-label">Téléphone</label>
-              <input type="tel" class="form-control" placeholder="+221 77 000 00 00">
+              <label class="form-label">Adresse</label>
+              <textarea
+                type="text"
+                class="form-control"
+                id="adresse"
+                rows="2"
+                placeholder="Rue, Code postal, Ville"
+                formControlName="adresse"
+              ></textarea>
+              @if(f['adresse'].errors) {
+                @if(f['adresse']?.errors?.['required']) {
+                  <div class="text-danger small mt-1">
+                    L'adresse est requise.
+                }
+                <div class="text-danger small mt-1">
+                  L'adresse est requise.
+                </div>
+              }
             </div>
 
-            <!-- Date de naissance -->
-            <div class="mb-3">
-              <label class="form-label">Date de naissance</label>
-              <input type="date" class="form-control">
-            </div>
-
-            <!-- Mot de passe -->
-            <div class="mb-3">
-              <label class="form-label">Mot de passe</label>
-              <input type="password" class="form-control">
-            </div>
-
-            <!-- Confirmation -->
+            <!-- Antécédents -->
             <div class="mb-4">
-              <label class="form-label">Confirmer mot de passe</label>
-              <input type="password" class="form-control">
+              <label class="form-label">Antécédents Médicaux</label>
+              <textarea
+                class="form-control"
+                rows="4"
+                id="antecedents"
+                placeholder="Décrivez vos antécédents médicaux, allergies, maladies chroniques..."
+                formControlName="antecedents"
+              ></textarea>
             </div>
 
-            <!-- Bouton -->
-            <div class="d-grid">
-              <button class="btn btn-primary">
-                <i class="bi bi-person-plus"></i> Créer le compte
+            <!-- Boutons -->
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-secondary">
+                <i class="bi bi-x-circle me-1"></i>
+                Annuler
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="patientForm.invalid"
+              >
+                <i class="bi bi-check-circle me-1"></i>
+                Créer Patient
               </button>
             </div>
 
           </form>
 
         </div>
+      </div>
+    </div>
 
-        <div class="card-footer text-center">
-          <a routerLink="/login">Déjà un compte ? Se connecter</a>
+    <!-- PANNEAU INFO -->
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+          <h5 class="fw-bold mb-3">
+            <i class="bi bi-info-circle me-2"></i>
+            Informations
+          </h5>
+
+          <p class="text-muted">
+            Veuillez remplir tous les champs avec les informations correctes du patient.
+          </p>
+
+          <hr>
+
+          <h6 class="fw-bold">Champs requis :</h6>
+          <ul class="list-unstyled mt-3">
+            <li><i class="bi bi-check-circle text-success me-2"></i>Numéro Patient</li>
+            <li><i class="bi bi-check-circle text-success me-2"></i>Nom</li>
+            <li><i class="bi bi-check-circle text-success me-2"></i>Prénom</li>
+            <li><i class="bi bi-check-circle text-success me-2"></i>Téléphone</li>
+            <li><i class="bi bi-check-circle text-success me-2"></i>Adresse</li>
+          </ul>
+
         </div>
       </div>
-
     </div>
   </div>
 </div>

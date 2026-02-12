@@ -21,7 +21,7 @@
         <label for="filterStatut" class="form-label">Filtrer par statut</label>
         <select class="form-select"
         [(ngModel)]="filter.statut"
-        (ngModelChange)="onFilterStatutChange()"
+        (ngModelChange)="onFilterStatutAndSpecialiteChange()"
          id="filterStatut">
           <option value="">Tous</option>
           <option value="En attente">En attente</option>
@@ -36,7 +36,7 @@
         <label class="form-label">Filtrer par spécialité</label>
         <select class="form-select" id="filterSpecialite" 
         [(ngModel)]="filter.specialite" 
-        (ngModelChange)="onFilterSpecialiteChange()">
+        (ngModelChange)="onFilterStatutAndSpecialiteChange()">
           <option value="">Toutes</option>
           <option value="Cardiologie">Cardiologie</option>
           <option value="Dermatologie">Dermatologie</option>
@@ -52,39 +52,41 @@
 
 <!-- Liste des demandes -->
 <div class="card shadow-sm">
-  @if (demandeResponse!=undefined && demandeResponse.data.length > 0) {
+  @if (demandeResponse && demandeResponse.data && demandeResponse.data.length > 0) {
 
   <div class="card-body">
     <table class="table table-hover align-middle">
       <thead class="table-light">
         <tr>
-          <th>Date</th>
-          <th>Spécialité</th>
-          <th>Heure</th>
-          <th>Statut</th>
+          <th><i class="bi bi-calendar me-2"></i>Date</th>
+          <th><i class="bi bi-person me-2"></i>Spécialité</th>
+          <th><i class="bi bi-clock me-2"></i>Heure</th>
+          <th><i class="bi bi-check-circle me-2"></i>Statut</th>
           <th class="text-center">Actions</th>
         </tr>
       </thead>
 
       <tbody>
 
-        @for ($demandes of demandeResponse?.data; track $demandes.id) {
+        @for ($demande of demandeResponse.data; track $index) {
             <tr>
-              <td>{{ $demandes.dateDemande }}</td>
-              <td>{{ $demandes.specialite }}</td>
-              <td>{{ $demandes.heure }}</td>
-              <td>
-                @if($demandes.statut === 'En attente') {
-                  <span class="badge bg-warning text-dark">En attente</span>
-                } @else if($demandes.statut === 'Acceptée') {
-                  <span class="badge bg-success">Acceptée</span>
-                } @else if($demandes.statut === 'Refusée') {
-                  <span class="badge bg-danger">Refusée</span>
-                }
+              <td>{{ $demande.dateDemande }}</td>
+              <td>{{ $demande.specialite }}</td>
+              <td>{{ $demande.heure }}</td>
+              <td [ngSwitch]="$demande.statut">
+                
+                    <span *ngSwitchCase="'En attente'" class="badge bg-warning text-dark"><i class="bi bi-clock me-2"></i>En attente</span>
+                  
+                    <span *ngSwitchCase="'Acceptée'" class="badge bg-success"><i class="bi bi-check-circle me-2"></i>Acceptée</span>
+                    
+                    <span *ngSwitchCase="'Refusée'" class="badge bg-danger"><i class="bi bi-x-circle me-2"></i> Refusée</span>
+                  
+                    <span *ngSwitchDefault class="badge bg-secondary"><i class="bi bi-question-circle me-2"></i>Inconnu</span>
+                
               </td>
               <td class="text-center">
                 <button class="btn btn-sm btn-outline-primary">
-                  <i class="bi bi-eye"></i>
+                  <i class="bi bi-eye">voir</i>
                 </button>
               </td>
             </tr>
@@ -103,18 +105,17 @@
       <!-- Pagination -->
     <nav class="mt-4" aria-label="Page navigation">
       <ul class="pagination justify-content-center">
-        <li class="page-item">
-          <a class="page-link" href="#">Précédent</a>
+        <li class="page-item" [class.disabled]="desactivePrecedent">
+          <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage - 1)">Précédent</a>
         </li>
 
-        @for(indexPage of demandeResponse.pages; track indexPage){
-        <li class="page-item" [class.active]="indexPage === demandeResponse.currentPage">
-          <a class="page-link" href="#">{{ indexPage }}</a>
-        </li>
+        @for (page of demandeResponse.pages; track page ) {
+          <li class="page-item" [class.active]="page === demandeResponse.currentPage">
+            <a class="page-link" (click)="onPageChange(page)">{{ page }}</a>
+          </li>
         }
-        
-        <li class="page-item">
-          <a class="page-link" href="#">Suivant</a>
+        <li class="page-item" [class.disabled]="desactiveSuivant">
+          <a class="page-link" href="#" (click)="onPageChange(demandeResponse.currentPage + 1)">Suivant</a>
         </li>
       </ul>
     </nav>

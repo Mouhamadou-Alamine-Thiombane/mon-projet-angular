@@ -7,6 +7,8 @@ import { PatientComponent } from './features/public/patient/patient.component';
 import { RvComponent } from './features/private/demande-rv/rv/rv.component';
 import { PublicComponent } from './features/public/public.component';
 import { PrivateComponent } from './features/private/private.component';
+//import { isConnectGuard } from './core/guards/is-connect.guard';
+import { isConnectChildGuard } from './core/guards/is-connect-child.guard';
 
 export const routes: Routes = [
 
@@ -14,6 +16,8 @@ export const routes: Routes = [
     {
         path:"private",
         component:PrivateComponent,
+        canActivate: [isConnectChildGuard],
+        canActivateChild: [isConnectChildGuard],
         children: [
             {
                 path: "",

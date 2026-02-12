@@ -1,45 +1,113 @@
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-5">
+<div class="container-fluid">
+  <div class="row d-flex justify-content-center align-items-center min-vh-100">
+    <div class="col-md-4">
 
-      <div class="card shadow-sm">
-        <div class="card-header bg-success text-white text-center">
-          <h4>Connexion Patient</h4>
-        </div>
+      <div class="card login-card border-0 shadow-sm">
+        <div class="card-body p-4 p-md-5">
 
-        <div class="card-body">
+          <!-- Titre -->
+          <div class="text-center mb-4">
+            <h3 class="fw-bold">Connexion</h3>
+            <p class="text-primary fw-bold">
+              Système de Gestion de Rendez-vous Médicaux
+            </p>
+          </div>
 
-          <form>
+          <h2 class="text-center mb-4">
+            <i class="bi bi-person-circle me-2"></i>
+            Connectez-vous à votre compte
+          </h2>
 
-            <!-- Email -->
+          <!-- Formulaire -->
+          <form #formCtrl="ngForm" (ngSubmit)="onLogin(formCtrl)">
+
+            <!-- Login -->
             <div class="mb-3">
-              <label class="form-label">Email</label>
-              <input type="email" class="form-control" placeholder="exemple@email.com">
+              <label for="username" class="form-label">Login</label>
+
+              <input
+                type="email"
+                class="form-control"
+                id="username"
+                name="email"
+                placeholder="Email ou nom d'utilisateur"
+                required
+                #loginCtrl="ngModel"
+                [(ngModel)]="userLogin.email"
+                [ngClass]="{
+                  'is-invalid': isFieldInvalid(formCtrl, 'email'),
+                  'is-valid': !isFieldInvalid(formCtrl, 'email') && loginCtrl.touched
+                }"
+              />
+
+              @if (isFieldInvalid(formCtrl, 'email')) {
+                @if (loginCtrl.errors?.['required']) {
+                  <div class="text-danger small mt-1">
+                    Le login est requis.
+                  </div>
+                }
+                @if (loginCtrl.errors?.['email']) {
+                  <div class="text-danger small mt-1">
+                    Le login doit être un email valide.
+                  </div>
+                }
+              }
             </div>
 
             <!-- Mot de passe -->
-            <div class="mb-4">
-              <label class="form-label">Mot de passe</label>
-              <input type="password" class="form-control">
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                placeholder="Mot de passe"
+                required
+                minlength="6"
+                #passwordCtrl="ngModel"
+                [(ngModel)]="userLogin.password"
+                [class.is-invalid]="isFieldInvalid(formCtrl, 'password')"
+              />
+
+              @if (isFieldInvalid(formCtrl, 'password')) {
+                @if (passwordCtrl.errors?.['required']) {
+                  <div class="text-danger small mt-1">
+                    Le mot de passe est requis.
+                  </div>
+                }
+                @if (passwordCtrl.errors?.['minlength']) {
+                  <div class="text-danger small mt-1">
+                    Le mot de passe doit contenir au moins 6 caractères.
+                  </div>
+                }
+              }
             </div>
 
             <!-- Bouton -->
-            <div class="d-grid">
-              <button class="btn btn-success">
-                <i class="bi bi-box-arrow-in-right"></i> Se connecter
+            <div class="d-grid mb-3">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="formCtrl.invalid"
+              >
+                Se connecter
               </button>
+            </div>
+
+            <!-- Lien -->
+            <div class="text-center">
+              <a href="#" class="text-decoration-none">
+                Mot de passe oublié ?
+              </a>
             </div>
 
           </form>
 
-        </div>
-
-        <div class="card-footer text-center">
-          <a routerLink="/create-patient">Créer un compte</a>
         </div>
       </div>
 
     </div>
   </div>
 </div>
-
