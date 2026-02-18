@@ -12,6 +12,13 @@
       <div class="card shadow-sm border-0">
         <div class="card-body p-4">
 
+          @if(messageSuccess) {
+            <div class="alert alert-success">
+              {{ messageSuccess }}
+            </div>
+          }
+          
+
           <form id="patientForm" [formGroup]="patientForm" (ngSubmit)="onSubmit()">
 
             <!-- Ligne 1 -->
@@ -25,18 +32,20 @@
                   id="numero"
                   placeholder="PAT-001"
                   formControlName="numero"
-                  [ngClass]="{
-                  'is-invalid'
-                  }"
-                  />
-                  @if(f['numero'].errors) {
-                    @if(f['numero']?.errors?.['required']) {
+                    [ngClass]="{
+                      'is-invalid':isFieldInvalid('numero'),
+                      'is-valid':!isFieldInvalid('numero')
+                    }"
+                  >
+
+                  @if(isFieldInvalid('numero')) {
+                    @if(f['numero'].errors?.['required']) {
                       <div class="text-danger small mt-1">
-                        Le numéro patient est requis.
+                        Le numéro patient est requis.</div>
                     }
-                    @if(f['numero']?.errors?.['minlength']) {
+                    @if(f['numero'].errors?.['minlength']) {
                       <div class="text-danger small mt-1">
-                        Le numéro patient doit comporter au moins 5 caractères.
+                        Le numéro patient doit comporter au moins 5 caractères.</div>
                     }
                   }
               </div>
@@ -49,11 +58,16 @@
                   id="nom"
                   placeholder="Dupont"
                   required
-                  formControlName="nom"/>
-                  @if(f['nom'].errors) {
-                    @if(f['nom']?.errors?.['required']) {
+                  formControlName="nom"
+                    [ngClass]="{
+                      'is-invalid':isFieldInvalid('nom'),
+                      'is-valid':!isFieldInvalid('nom')
+                    }"
+                  >
+                  @if(isFieldInvalid('nom')) {
+                    @if(f['nom'].errors?.['required']) {
                       <div class="text-danger small mt-1">
-                        Le nom est requis.
+                        Le nom est requis.</div>
                     }
                   }
               </div>
@@ -69,11 +83,16 @@
                   id="prenom"
                   placeholder="Jean"
                   required
-                  formControlName="prenom"/>
-                  @if(f['prenom'].errors) {
-                    @if(f['prenom']?.errors?.['required']) {
+                  formControlName="prenom"
+                    [ngClass]="{
+                      'is-invalid':isFieldInvalid('prenom'),
+                      'is-valid':!isFieldInvalid('prenom')
+                    }"
+                  >
+                  @if(isFieldInvalid('prenom')) {
+                    @if(f['prenom'].errors?.['required']) {
                       <div class="text-danger small mt-1">
-                        Le prénom est requis.
+                        Le prénom est requis.</div>
                     }
                   }
               </div>
@@ -86,11 +105,16 @@
                   id="telephone"
                   placeholder="+221 77 123 45 67"
                   required
-                  formControlName="telephone"/>
-                  @if(f['telephone'].errors) {
-                    @if(f['telephone']?.errors?.['required']) {
+                  formControlName="telephone"
+                  [ngClass]="{
+                    'is-invalid':isFieldInvalid('telephone'),
+                    'is-valid':!isFieldInvalid('telephone')
+                  }"
+                  >
+                  @if(isFieldInvalid('telephone')) {
+                    @if(f['telephone'].errors?.['required']) {
                       <div class="text-danger small mt-1">
-                        Le numéro de téléphone est requis.
+                        Le numéro de téléphone est requis.</div>
                     }
                   }
               </div>
@@ -106,15 +130,17 @@
                 rows="2"
                 placeholder="Rue, Code postal, Ville"
                 formControlName="adresse"
+                  [ngClass]="{
+                    'is-invalid':isFieldInvalid('adresse'),
+                    'is-valid':!isFieldInvalid('adresse')
+                  }"
               ></textarea>
-              @if(f['adresse'].errors) {
-                @if(f['adresse']?.errors?.['required']) {
+              @if(isFieldInvalid('adresse')) {
+                @if(f['adresse'].errors?.['required']) {
                   <div class="text-danger small mt-1">
-                    L'adresse est requise.
+                    L'adresse est requise.</div>
                 }
-                <div class="text-danger small mt-1">
-                  L'adresse est requise.
-                </div>
+
               }
             </div>
 
@@ -132,7 +158,7 @@
 
             <!-- Boutons -->
             <div class="d-flex justify-content-end gap-2">
-              <button type="button" class="btn btn-secondary">
+              <button type="button" (click)="onReset()" class="btn btn-secondary">
                 <i class="bi bi-x-circle me-1"></i>
                 Annuler
               </button>

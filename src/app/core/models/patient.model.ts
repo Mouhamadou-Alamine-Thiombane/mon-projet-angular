@@ -1,4 +1,5 @@
 export interface PatientModel {
+    id: number;
     numero: string;
     nom: string;
     prenom: string;

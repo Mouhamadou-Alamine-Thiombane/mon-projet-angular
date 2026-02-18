@@ -1,23 +1,24 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { FormControl } from '@angular/forms';
 import { Validators } from '@angular/forms';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PatientRequest } from '../../../core/models/patient.model';
-import { NgClass } from "../../../../../node_modules/@angular/common/common_module.d-NEF7UaHr";
+import { CommonModule} from '@angular/common';
+import { PatientService } from '../../../core/services/patient.service';
 
 
 
 @Component({
   selector: 'app-patient',
-  imports: [ReactiveFormsModule, NgClass],
+  imports: [ReactiveFormsModule,CommonModule],
   templateUrl: './patient.component.html',
   styleUrl: './patient.component.css'
 })
 export class PatientComponent {
   patientForm:FormGroup;
-  constructor(private fb:FormBuilder) {
+  messageSuccess: string = '';
+  constructor(private fb:FormBuilder, private patientService:PatientService) {
     this.patientForm = this.fb.group({
       numero:new FormControl('', [Validators.required, Validators.minLength(5)]),
       nom:['', Validators.required],
@@ -40,7 +41,19 @@ get f(){
 onSubmit(): void {
   if (this.patientForm.valid) {
     const patientData:PatientRequest = this.patientForm.value;
+    this.patientService.createPatient(patientData);
+    this.messageSuccess = 'Patient créé avec succès !';
   }
 }
+
+isFieldInvalid(fieldName: string): boolean {
+      const fieldCtrl = this.f[fieldName];
+      return !!(fieldCtrl && fieldCtrl.invalid && (fieldCtrl.dirty || fieldCtrl.touched));
+    }
+
+    onReset(): void {
+      this.messageSuccess = '';
+      this.patientForm.reset();
+    }
 
 }
