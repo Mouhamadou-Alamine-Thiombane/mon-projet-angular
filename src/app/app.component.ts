@@ -2,21 +2,16 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './layouts/private/header/header.component';
 import {Observable, Subscriber, Subscription} from 'rxjs';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [AsyncPipe],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnDestroy, OnInit {
   title = 'mon-projet-angular';
-  letter: string = '';
-  letter1: string = '';
-  letter2: string = '';
-  subscription1?:Subscription;
-  subscription2?:Subscription;
-  subscription3?:Subscription;
   helloObservable$?: Observable<string>;
   constructor(){
     const helloObservable$ = new Observable<string>((subscriber: Subscriber<string>) => {
@@ -32,47 +27,11 @@ export class AppComponent implements OnDestroy, OnInit {
           }, 1000 * (message.length + 1)
         );
     });
-
-    // Abonnement des observateurs à l'observable
     
   }
     ngOnInit(): void {
-      // Declaration 
-      const helloObserver1={
-        next: (letter:string) => {
-          this.letter = letter;
-        },
-        complete: () => {
-          console.log("Observer 1 a recu toute les donnees");
-        }
-      };
-
-    const helloObserver2={
-      next: (letter:string) => {
-        this.letter1 = letter;
-      },
-      complete: () => {
-        console.log("Observer 2 a recu toute les donnees");
-      }
-    };
-
-
-      this.subscription1 = this.helloObservable$!.subscribe(helloObserver1);
-      this.subscription2 = this.helloObservable$!.subscribe(helloObserver2);
-      this.subscription3 = this.helloObservable$!.subscribe({
-      next: (letter:string) => {
-        this.letter2 = letter;
-      },
-      complete: () => {
-        console.log("Observer 3 a recu toute les donnees");
-      }
-      });
     }
 
     ngOnDestroy(): void {
-      this.subscription1?.unsubscribe();
-      this.subscription2?.unsubscribe();
-      this.subscription3?.unsubscribe();
-      console.log("Tous les abonnements ont été désabonnés");
     }
 }
